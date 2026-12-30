@@ -1,5 +1,5 @@
 /* Lucky Tết – giao diện */
-:root{--red:#c8151f;--deep:#8d0b19;--gold:#ffc94d;--cream:#fff1d2;--paper:#ffe7bb;--ink:#5a1512;--night:#1d1440;
+:root{--lg:clamp(130px,min(12vw,23vh),190px);--red:#c8151f;--deep:#8d0b19;--gold:#ffc94d;--cream:#fff1d2;--paper:#ffe7bb;--ink:#5a1512;--night:#1d1440;
 --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -15,10 +15,11 @@ h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
 #fx{pointer-events:none;z-index:9}
 #boot{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:radial-gradient(circle at 50% 42%,#b3172a,#5b1030 48%,var(--night));transition:opacity .6s}
 #boot.off{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
-#boot svg{width:min(320px,70vw)}#boot p{font-size:18px}
+#boot svg{width:min(300px,66vw);height:auto;overflow:visible}#boot p{font-size:19px;font-weight:600}
+#boot i{display:block;width:min(230px,60vw);height:14px;border-radius:7px;background:#5b0a1a;box-shadow:0 0 0 3px var(--gold);overflow:hidden}#boot i::after{content:"";display:block;width:40%;height:100%;border-radius:7px;background:var(--gold);animation:run 1.3s ease-in-out infinite alternate}#boot i[hidden]{display:none}@keyframes run{from{transform:translateX(0)}to{transform:translateX(150%)}}
 header{position:fixed;z-index:4;top:calc(10px + var(--st));left:calc(16px + var(--sl));right:calc(16px + var(--sr));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
 header>*{pointer-events:auto}
-header h1{line-height:0;pointer-events:none}header h1 svg{width:clamp(118px,15vw,206px);height:auto;overflow:visible}
+header h1{line-height:0;pointer-events:none}header h1 svg{width:clamp(104px,14vw,190px);height:auto;overflow:visible}
 nav{display:flex;gap:8px}
 nav button{display:flex;align-items:center;gap:8px;min-width:46px;height:46px;justify-content:center;padding:0 13px;border-radius:23px;background:var(--deep);box-shadow:inset 0 0 0 2px #ffc94d8c,0 4px 0 #4d0612;font-weight:600;transition:transform .12s}
 nav button:hover{background:#a8101f}nav button:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px #ffc94d8c,0 1px 0 #4d0612}
@@ -26,11 +27,11 @@ nav svg{width:22px;height:22px;flex:none}
 nav [aria-pressed=false]{color:#e9a9a0}nav [aria-pressed=false] .on,nav [aria-pressed=true] .off{display:none}
 #hisBtn{display:none}
 
-#signs{position:fixed;z-index:3;left:max(calc(24px + var(--sl)),calc((100vw - 1500px)/2));top:calc(clamp(120px,21vh,190px) + var(--st));width:clamp(210px,18.500vw,270px);display:grid;gap:18px;transform-origin:50% -80px;animation:sway 7s ease-in-out infinite}
+#signs{position:fixed;z-index:3;left:max(calc(24px + var(--sl)),calc((100vw - 1500px)/2));top:calc(var(--lg)*.731 + 48px + var(--st));width:clamp(210px,18.500vw,270px);display:grid;gap:18px;transform-origin:50% -80px;animation:sway 7s ease-in-out infinite}
 @keyframes sway{50%{transform:rotate(1.300deg)}0%,100%{transform:rotate(-1deg)}}
 .sign{position:relative;padding:14px 18px 15px;border-radius:16px;background:linear-gradient(#fff3d8,#ffe0a8);color:var(--ink);text-align:center;box-shadow:0 0 0 5px #b8642f,0 0 0 7px #7c3b1b,0 12px 22px #12052a80}
 .sign::before,.sign::after{content:"";position:absolute;bottom:calc(100% + 6px);width:5px;height:26px;border-radius:3px;background:repeating-linear-gradient(160deg,#d79a55 0 4px,#9a5a2b 4px 7px)}
-.sign::before{left:22%}.sign::after{right:22%}.sign:first-child::before,.sign:first-child::after{height:130vh}
+.sign::before{left:22%}.sign::after{right:22%}.sign:first-child::before,.sign:first-child::after{height:calc(var(--lg)*.2 + 30px)}.sign:first-child::before{left:33%}.sign:first-child::after{right:27%}
 .sign b{display:block;font-size:19px;line-height:1.200;font-weight:600}
 .sign strong{display:block;color:var(--red);font-size:clamp(34px,3.300vw,46px);line-height:1.050;font-weight:800}
 #range{font-size:clamp(19px,1.750vw,25px);line-height:1.300;white-space:nowrap}
@@ -51,6 +52,7 @@ body.turned #turnbar{transform:translate(-50%,0);visibility:visible;transition:t
 #turnbar #go2{min-width:128px;font-size:24px;background:#e25500;color:#fff6e0;box-shadow:0 0 0 3px var(--gold),0 6px 0 3px #8d3a06}#turnbar button:active{translate:0 3px}#turnbar button:disabled{opacity:.55;cursor:default}
 #stick{border-radius:50%;cursor:grab}#go:disabled{cursor:default}
 
+@media(min-width:1000px) and (min-aspect-ratio:1/1){body>header{left:max(calc(24px + var(--sl)),calc((100vw - 1500px)/2));right:max(calc(26px + var(--sr)),calc((100vw - 1500px)/2))}body>header h1{width:clamp(210px,18.500vw,270px);display:grid;justify-items:center}body>header h1 svg{width:var(--lg)}}
 .side{position:fixed;z-index:3;right:max(calc(26px + var(--sr)),calc((100vw - 1500px)/2));width:clamp(270px,24vw,348px);color:var(--ink)}
 #bag{top:calc(clamp(84px,14vh,120px) + var(--st));max-height:calc(100% - clamp(84px,14vh,120px) - 28px);display:flex;flex-direction:column;border-radius:22px;background:linear-gradient(var(--red) 0 50px,#fff3d8 50px,#ffe2ad);box-shadow:0 0 0 5px #c8151f,0 0 0 8px var(--gold),0 18px 34px #12052a99;overflow:hidden}
 #bag header{all:unset;display:block;padding:14px 18px 12px;background:var(--red);color:var(--cream);position:relative}
@@ -85,7 +87,7 @@ body.won #bag{opacity:0;visibility:hidden}#bag{transition:opacity .25s}
 #scrim{display:none}
 @media(max-width:999px),(max-aspect-ratio:1/1){
  #signs{display:none}#hisBtn{display:flex}
- #mini{position:fixed;z-index:3;display:flex;gap:10px;align-items:center;left:16px;right:16px;top:calc(clamp(84px,14vw,122px) + var(--st));justify-content:center;pointer-events:none}
+ #mini{position:fixed;z-index:3;display:flex;gap:10px;align-items:center;left:16px;right:16px;top:calc(clamp(104px,14vw,190px)*.731 + 22px + var(--st));justify-content:center;pointer-events:none}
  #mini span{background:var(--deep);border-radius:20px;padding:6px 14px 4px;box-shadow:inset 0 0 0 2px #ffc94d8c;font-size:15px;line-height:1.250;font-weight:600}
  #mini span:first-child{background:var(--paper);color:var(--ink);white-space:nowrap;box-shadow:0 0 0 3px #b8642f}#mini b{color:var(--red);font-size:22px;font-weight:800;line-height:1}
  #scrim{display:block;position:fixed;inset:0;z-index:5;background:#1a0a2bb8;opacity:0;visibility:hidden;transition:.25s}
