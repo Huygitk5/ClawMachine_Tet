@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lucky Tết</title>
+<meta name="claude:search" content="Trò chơi máy gắp thú bông 3D nhận lì xì Tết. Người chơi điều khiển càng bằng tay cầm hoặc phím mũi tên, kéo chuột để xoay góc nhìn, bấm nút Gắp; mỗi lượt có thể trúng hoặc tuột mất, chú thú rớt ra mang một mệnh giá bí mật từ 1.000đ đến 200.000đ. Máy gắp đỏ vàng giữa phố đêm lồng đèn, hoa đào, hoa mai, có nhạc và lịch sử các lần gắp. 3D claw machine, UFO catcher, lucky money game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lemonada:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Máy gắp thú bông 3D"></canvas>
+<div id="boot"><svg viewBox="0 0 300 170" aria-hidden="true"><use href="#logo"/></svg><p id="bootMsg">Đang xếp thú bông vào máy…</p></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 300 170" overflow="visible">
+ <g transform="rotate(9 236 74)"><rect x="196" y="22" width="78" height="104" rx="9" fill="#7c0a16"/><rect x="194" y="16" width="78" height="104" rx="9" fill="#e4252c"/><path d="M194 25a9 9 0 0 1 9-9h60a9 9 0 0 1 9 9l-39 34z" fill="#ff5a4a"/><circle cx="233" cy="60" r="15" fill="#ffc94d"/><path d="M233 51l9 9-9 9-9-9z" fill="#c8151f"/></g>
+ <g font-family="Lemonada,'Baloo 2',cursive" font-weight="700" stroke-linejoin="round" transform="rotate(-5 110 80)">
+ <g fill="#7c0a16" stroke="#7c0a16" stroke-width="20"><text x="12" y="76" font-size="64">Lucky</text><text x="66" y="146" font-size="70">Tết</text></g>
+ <text x="12" y="74" font-size="64" fill="#ffc94d">Lucky</text><text x="66" y="144" font-size="70" fill="#fff1d2">Tết</text></g>
+</symbol>
+<symbol id="paw" viewBox="0 0 40 34"><path d="M20 15c7 0 13 6 13 12 0 5-5 7-13 7S7 32 7 27c0-6 6-12 13-12z"/><ellipse cx="6" cy="14" rx="4.6" ry="6"/><ellipse cx="15" cy="6.500" rx="4.600" ry="6.200"/><ellipse cx="25" cy="6.500" rx="4.600" ry="6.200"/><ellipse cx="34" cy="14" rx="4.600" ry="6"/></symbol>
+</defs></svg>
+<header>
+ <h1 aria-label="Lucky Tết"><svg viewBox="0 0 300 170" aria-hidden="true"><use href="#logo"/></svg></h1>
+ <nav>
+  <button id="musBtn" aria-pressed="true" aria-label="Nhạc Tết" title="Nhạc Tết"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.700"/><circle cx="17.500" cy="16" r="2.700"/><path class="off" d="M3 3l18 18"/></svg></button>
+  <button id="sfxBtn" aria-pressed="true" aria-label="Hiệu ứng âm thanh" title="Hiệu ứng âm thanh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+  <button id="hisBtn" aria-label="Lịch sử gắp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.500V12l3 2M3.500 12a8.500 8.500 0 1 0 2.700-6.200L3.500 8.200M3.500 3.800v4.400h4.400"/></svg></button>
+ </nav>
+</header>
+
+<section id="signs" aria-label="Thông tin lượt chơi">
+ <div class="sign"><b>Còn lại</b><strong><span class="turns">5</span> lượt</strong><div id="pips"></div></div>
+ <div class="sign"><b>Lộc trong máy</b><strong id="range">1.000 – 200.000đ</strong></div>
+ <div class="sign" id="how"><p>Di chuyển càng: kéo tay cầm hoặc phím <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></p><p>Đổi góc nhìn: kéo chuột trên màn hình</p><p>Bấm <b style="display:inline;font-size:inherit;color:var(--red)">Gắp!</b> hoặc phím <kbd>Space</kbd></p></div>
+</section>
+<div id="mini"><span><b class="turns">5</b> lượt</span><span id="hint">Kéo tay cầm · Vuốt để xoay máy</span></div>
+<div id="stick" class="hit" role="application" tabindex="0" aria-label="Tay cầm: kéo hoặc dùng phím mũi tên để di chuyển càng gắp"></div>
+<button id="go" class="hit" aria-label="Gắp thú"></button>
+<p id="toast" role="status"></p>
+<div id="turnbar"><button id="front">Về chính diện</button><button id="go2">Gắp!</button></div>
+
+<div id="scrim"></div>
+<aside id="bag" class="side" aria-label="Lịch sử gắp">
+ <header><h2 class="show">Túi lộc của bạn</h2><div class="sum"><span id="cnt">Chưa trúng lần nào</span><b id="sum">0đ</b></div><button id="shut" aria-label="Đóng lịch sử"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
+ <div id="none"><img id="noneImg" alt=""><p>Lịch sử gắp sẽ hiện ở đây. Mỗi bạn thú giấu một bao lì xì bí mật đó!</p></div>
+ <ul id="list"></ul>
+ <footer><span>Chơi vui ngày Tết, không quy đổi thành tiền thật.</span><button id="clr" hidden>Xoá hết</button></footer>
+</aside>
+<section id="win" class="side" role="dialog" aria-labelledby="rib" aria-live="polite">
+ <div id="card"><h2 id="rib" class="show">Chúc mừng bạn!</h2><canvas id="hero" width="560" height="560" aria-hidden="true"></canvas>
+ <div id="amt"><p id="who">Bạn nhận được</p><strong id="val">0đ</strong></div><p id="wish"></p><button id="next">Gắp tiếp</button></div>
+</section>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script src="js/config.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

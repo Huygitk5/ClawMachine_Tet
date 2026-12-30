@@ -1,0 +1,26 @@
+# Lucky Tết – máy gắp thú nhận lì xì
+
+## Chạy thử
+Mở `index.html` bằng Chrome hoặc Edge (nhấp đúp là được). Cần có mạng, vì thư viện 3D (three.js 0.170.0) và phông chữ tải từ internet.
+
+## Cấu trúc
+- `index.html`: khung trang và phần chữ
+- `css/style.css`: màu sắc, bố cục
+- `js/config.js`: số lượt, mệnh giá, tỷ lệ, lời chúc
+- `js/game.js`: âm thanh, cảnh 3D, vật lý, càng gắp, kết quả, lịch sử
+
+## Chỉnh nhanh trong `js/config.js`
+- `turns`: số lượt mỗi ván
+- `winRate`: tỷ lệ gắp trúng mỗi lượt, `.5` là 50%
+- `prizes`: từng cặp `[mệnh giá, tỷ lệ]`. Tỷ lệ hiện cộng lại bằng 100, nên mỗi số chính là phần trăm.
+- `wishes`: lời chúc theo mức. `small` dưới 10k, `mid` từ 10k, `big` từ 50k, `jackpot` từ 100k.
+
+## Điều khiển
+- Phím mũi tên hoặc kéo tay cầm: di chuyển càng
+- Space hoặc nút Gắp!: gắp
+- Kéo chuột (vuốt trên điện thoại): đổi góc nhìn
+
+## Đưa lên mạng
+Trang tĩnh, không cần máy chủ riêng. Tải cả thư mục lên Netlify, Vercel hoặc GitHub Pages là chạy.
+
+Lịch sử gắp lưu trong trình duyệt của từng người chơi. Trò chơi chỉ để vui, không quy đổi tiền thật.
