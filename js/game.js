@@ -304,10 +304,11 @@ const PN=calm?0:phone?26:54,petG=place(new T.SphereGeometry(1,8,5),0,0,0,.075,.0
 for(let i=0;i<PN;i++){pd.push({x:rnd(-1,1),y:rnd(-4,7),z:rnd(-6,4.2),s:rnd(.35,.8),p:rnd(6),r:rnd(1,3),k:rnd(.8,1.5)});petals.setColorAt(i,C(i%4===3?'#ffd23a':'#ffb0ca'))}
 
 /* ---------- khung hình ---------- */
-const VW={w:0,h:0,s:1,d:16,cx:0};let tallNow=null;
+const VW={w:innerWidth||1280,h:innerHeight||720,s:1,d:16,cx:0};let tallNow=null;
 const PLANE=2.2;
+let px=0,py=0,cxm=0,cym=0;
 function layout(){
-  const w=innerWidth,h=innerHeight,wide=w>=1000&&w/h>1;VW.w=w;VW.h=h;
+  const w=innerWidth||1280,h=innerHeight||720,wide=w>=1000&&w/h>1;VW.w=w;VW.h=h;
   let r;if(wide)r={x:clamp(w*.185,226,330),y:10,w:0,h:h-10};else{const t=clamp(w*.14,104,190)*.731+66;r={x:8,y:t,w:w-16,h:h-t}}
   if(wide)r.w=w-r.x-clamp(w*.24,270,348)-26;
   const tall=r.w/r.h<.8;if(tall!==tallNow){tallNow=tall;buildDeck(tall)}
@@ -324,7 +325,7 @@ function layout(){
   const f=$('fx'),fd=Math.min(dpr,1.5);f.width=w*fd;f.height=h*fd;f.getContext('2d').setTransform(fd,0,0,fd,0,0);
   const hc=$('hero');hc.width=hc.height=Math.round(Math.min(290,h*.37)*Math.min(dpr,2));
 }
-function aimCam(px,py){const m=VW.mid,a=.13+py*.02,b=px*.05;cam.position.set(Math.sin(b)*VW.d,m+Math.sin(a)*VW.d,PLANE+Math.cos(a)*Math.cos(b)*VW.d);cam.lookAt(0,m,PLANE);cam.updateMatrixWorld()}
+function aimCam(px,py){if(!Number.isFinite(px+py))px=py=cxm=cym=0;const m=VW.mid,a=.13+py*.02,b=px*.05;cam.position.set(Math.sin(b)*VW.d,m+Math.sin(a)*VW.d,PLANE+Math.cos(a)*Math.cos(b)*VW.d);cam.lookAt(0,m,PLANE);cam.updateMatrixWorld()}
 const v3=V();function project(o,x,y,z){v3.set(x,y,z);o.localToWorld(v3).project(cam);return[(v3.x+1)/2*VW.w,(1-v3.y)/2*VW.h]}
 function hits(){turn.updateMatrixWorld(true);const jb=stick.parent,put=(el,o,w,h,y=0,z=.1)=>{const[x,yy]=project(o,0,y,z);el.style.width=w+'px';el.style.height=h+'px';el.style.transform=`translate(${x-w/2}px,${yy-h/2}px)`};
   const s=VW.s*jb.scale.x,b=VW.s*btn.scale.x;put($('stick'),jb,Math.max(64,s*1.05),Math.max(76,s*1.15),.0,.35);put($('go'),btn,b*1.95,Math.max(48,b*.98),0,.15)}
@@ -434,7 +435,7 @@ const MV=/^(Arrow|Key[WASD]$)/;addEventListener('keydown',e=>{if(e.ctrlKey||e.me
   else if(e.code==='Escape'){document.body.classList.remove('his');if(!$('next').disabled)hideWin()}
   else if((e.code==='Space'||e.code==='Enter')&&!e.repeat&&!e.target.closest('button')){e.preventDefault();grab()}});
 addEventListener('keyup',e=>io.keys.delete(e.code));addEventListener('blur',()=>io.keys.clear());
-let px=0,py=0,cxm=0,cym=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){px=e.clientX/VW.w*2-1;py=e.clientY/VW.h*2-1}});
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){px=clamp(e.clientX/(innerWidth||1)*2-1,-1,1);py=clamp(e.clientY/(innerHeight||1)*2-1,-1,1)}});
 
 /* ---------- vòng lặp ---------- */
 const o3=new T.Object3D(),on=C('#fff3c4').multiplyScalar(1.7),offc=C('#c26a2a');let prev=0,slow=0,frames=0,hitT=0;
@@ -459,14 +460,15 @@ env.position.set(0,.1,.6);env.scale.setScalar(.84*(pop>=0?1+.1*Math.exp(-pop*5):
 function frame(now){requestAnimationFrame(frame);const raw=(now-prev)/1000;prev=now;const dt=clamp(raw,.001,1/30);step(dt);fxStep(dt);heroStep();R.render(scene,cam);
   if((hitT+=dt)>.25){hitT=0;hits()}
   // tự giảm chất lượng nếu máy yếu
-  if(++frames>20&&raw<.3){slow+=raw;if(frames>=80){const av=slow/60;slow=0;frames=20;if(av>.027&&(dpr>1||key.castShadow)){if(dpr>1)dpr=Math.max(1,dpr-.35);else key.castShadow=false;layout();hits()}}}
+  if(++frames>20&&raw<.3){slow+=raw;if(frames>=80){const av=slow/60;slow=0;frames=20;if(av>.027&&(dpr>1||key.castShadow)){if(dpr>1)dpr=Math.max(1,dpr-.35);else key.castShadow=false;layout();hits();R.render(scene,cam)}}}
 }
 const fontsOk=Promise.all(['700 40px Lemonada','800 40px "Baloo 2"','700 40px "Baloo 2"'].map(f=>document.fonts.load(f,'Gắp Lộc Tết Mừng')));
 await Promise.race([fontsOk,new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
 layout();fill(false);for(let i=0;i<420;i++)physics(1/60);toys.forEach(pose);
 makeThumbs();$('noneImg').src=thumbs.goat;hud();hist();step(.016);hits();
 fontsOk.then(()=>{tallNow=null;layout();hits()}).catch(()=>{});
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{layout();hits()},60)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{layout();hits();R.render(scene,cam)},60)});
+cv.addEventListener('webglcontextrestored',()=>location.reload());
 R.render(scene,cam);busy=false;requestAnimationFrame(n=>{prev=n;frame(n);$('boot').classList.add('off')});
 window.lucky={hero:heroStep,S,CONFIG,toys,claw,grab,step,layout,view,A,scene,reveal};
 })();
