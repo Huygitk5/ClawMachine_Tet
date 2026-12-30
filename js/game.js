@@ -114,14 +114,12 @@ const KINDS=[
  {id:'pig',name:'Heo Hồng',fur:'#ff93a3',lite:'#ffc4c6',scarf:'#f0a92c',knot:'#c8151f'}];
 const blush=(base,k=.8)=>{const b=C(base),p=C('#ff7a72'),l=V(-.3,.52,.33),r=V(.3,.52,.33);return(v,c)=>c.copy(b).lerp(p,k*Math.max(0,1-Math.min(v.distanceTo(l),v.distanceTo(r))/.17))};
 const BLACK='#17101a';
-// ống thuôn (tay), bán kính từ a tới b
-const limb=(pts,a,b)=>{const cu=new T.CatmullRomCurve3(pts),n=20,m=18,g=new T.TubeGeometry(cu,n,1,m),p=g.attributes.position;for(let i=0;i<p.count;i++){const u=Math.floor(i/(m+1))/n,q=cu.getPointAt(u),z=lerp(a,b,u);p.setXYZ(i,q.x+(p.getX(i)-q.x)*z,q.y+(p.getY(i)-q.y)*z,q.z+(p.getZ(i)-q.z)*z)}return g};
 function build(k){
   const f=[],h=[],arms=[],hug=[],F=k.fur,L=k.lite,D=k.dark,pan=k.id==='panda',lim=pan?D:F;
   f.push([ball(0,0,0,.41,.43,.37),(v,c)=>c.set(F).lerp(C(L),clamp((v.z-.2)*7,0,1)*clamp(1-Math.hypot(v.x,v.y+.03)/.36,0,1)*(pan?0:1))]);
   f.push([ball(0,.62,.03,.48,.43,.43),blush(F)]);
   for(const s of[-1,1]){
-    arms.push([ball(s*.42,.06,.15,.14,.24,.15,-.5,0,s*.55),lim]);hug.push([limb([V(s*.33,.17,.06),V(s*.47,.06,.24),V(s*.44,-.02,.46),V(s*.27,.03,.61)],.14,.1),lim],[ball(s*.255,.035,.62,.105,.115,.1),lim]);
+    arms.push([ball(s*.42,.06,.15,.14,.24,.15,-.5,0,s*.55),lim]);hug.push([ball(s*.335,.05,.36,.125,.26,.125,-1.25,0,-s*.5),lim]);
     f.push([ball(s*.26,-.3,.32,.17,.17,.24,-.12,s*.28),lim],[ball(s*.315,-.29,.525,.1,.1,.045,-.12,s*.28,0,1),pan?'#6b5f70':k.id==='pig'?'#ff6f86':L]);
     if(k.id==='bear'||pan)f.push([ball(s*.36,.98,0,.16,.16,.1),lim],[ball(s*.36,.97,.065,.095,.095,.06,0,0,0,1),pan?'#4a4050':L]);
     if(k.id==='rabbit')f.push([ball(s*.2+(s>0?.09:0),s>0?1.27:1.32,-.03,.115,.37,.085,0,0,s>0?-.42:.1),F],[ball(s*.2+(s>0?.085:0),s>0?1.27:1.32,.035,.065,.27,.05,0,0,s>0?-.42:.1,1),'#ff7f9b']);
@@ -159,8 +157,8 @@ const YEL='#ffbf2e',ACC={};
  ACC.sack=merge([[ball(0,-.02,.6,.25,.23,.19),'#d2141f'],[ball(0,.24,.6,.13,.08,.1,0,0,0,1),'#e8343a'],[place(new T.TorusGeometry(.085,.03,8,20),0,.19,.6,1,1,1,Math.PI/2),YEL],[place(slab(.19,.19,.04,.015,.012),0,-.01,.785,1,1,1,0,0,Math.PI/4),YEL],[place(slab(.08,.08,.04,.008,.008),0,-.01,.803,1,1,1,0,0,Math.PI/4),'#c8151f']])}
 const goldM=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.24,clearcoat:.7,clearcoatRoughness:.2,emissive:'#5a2a00',emissiveIntensity:.35});
 function makeToy(k,hug,acc={}){
-  const g=new T.Group(),fm=skinM(),body=new T.Mesh(hug||acc.hold?k.hugG:k.furG,fm),hard=new T.Mesh(k.hardG,hardM);g.add(body,hard);
-  for(const n of['hat','flower'])if(acc[n])g.add(new T.Mesh(ACC[n],hardM));if(acc.hold)g.add(new T.Mesh(ACC[acc.hold],goldM));
+  const g=new T.Group(),fm=skinM(),body=new T.Mesh(hug?k.hugG:k.furG,fm),hard=new T.Mesh(k.hardG,hardM);g.add(body,hard);
+  for(const n of['hat','flower'])if(acc[n])g.add(new T.Mesh(ACC[n],hardM));if(acc.hold){const m=new T.Mesh(ACC[acc.hold],goldM);m.position.z=-.1;g.add(m)}   // đồ đặt sát bụng, tay vẫn là tay ngắn
   g.children.forEach(o=>o.castShadow=o.receiveShadow=true);return{k,g,fm,acc,glow:0}}
 
 /* ---------- máy gắp ---------- */
@@ -429,9 +427,9 @@ async function grab(){
 const hs=new T.Scene(),hc=new T.PerspectiveCamera(26,1,.5,20),env=new T.Group();hs.environment=scene.environment;hs.environmentIntensity=.8;hs.add(new T.HemisphereLight('#fff2dc','#d98a70',1.5));{const l=new T.DirectionalLight('#fff4e0',2.4);l.position.set(-2,4,5);hs.add(l)}
 hc.position.set(0,.75,4.75);hc.lookAt(0,.4,0);
 mesh(slab(.56,.74,.05,.05,.02),mat('#d9141f',.4),env,0,0,0,false);{const f=new T.Shape();f.moveTo(-.26,.35);f.lineTo(.26,.35);f.lineTo(0,.08);const fl=mesh(new T.ExtrudeGeometry(f,{depth:.012,bevelEnabled:false}),mat('#f23b36',.4),env,0,0,.026,false);env.userData.fl=fl;mesh(new T.CylinderGeometry(.105,.105,.03,28),mat('#ffc23d',.35),env,0,.08,.045,false).rotation.x=Math.PI/2;mesh(slab(.09,.09,.02,.01,.004),mat('#d9141f'),env,0,.08,.064,false).rotation.z=Math.PI/4}
-const thumbs={};
+const thumbs={},HOLD={y:.07,z:.515,s:.74};   // chỗ đặt và cỡ bao lì xì trong tay thú
 function shot(px,cv2){const d=R.getPixelRatio(),H0=cv.height;R.setViewport(0,0,px/d,px/d);R.render(hs,hc);const x=cv2.getContext('2d');x.clearRect(0,0,cv2.width,cv2.height);x.drawImage(cv,0,H0-px,px,px,0,0,cv2.width,cv2.height);R.setViewport(0,0,VW.w,VW.h)}
-function makeThumbs(){env.visible=false;hc.position.set(0,.78,4.5);hc.lookAt(0,.4,0);const px=Math.min(180,cv.width,cv.height);for(const k of KINDS){const t=makeToy(k);t.g.rotation.y=-.18;if(k.id==='rabbit'){t.g.scale.setScalar(.84);t.g.position.y=-.06}hs.add(t.g);const c=document.createElement('canvas');c.width=c.height=px;shot(px,c);thumbs[k.id]=c.toDataURL();hs.remove(t.g);t.fm.dispose()}env.visible=true;{const t=makeToy(KINDS[0],true,{hat:1});t.g.add(env);env.position.set(0,.1,.6);env.scale.setScalar(.84);env.rotation.set(-.1,0,0);hs.add(t.g);hc.position.set(0,.86,4.1);hc.lookAt(0,.5,0);const c=document.createElement('canvas');c.width=c.height=px;shot(px,c);thumbs.hug=c.toDataURL();hs.remove(t.g);t.fm.dispose()}hc.position.set(0,.8,4.75);hc.lookAt(0,.46,0)}
+function makeThumbs(){env.visible=false;hc.position.set(0,.78,4.5);hc.lookAt(0,.4,0);const px=Math.min(180,cv.width,cv.height);for(const k of KINDS){const t=makeToy(k);t.g.rotation.y=-.18;if(k.id==='rabbit'){t.g.scale.setScalar(.84);t.g.position.y=-.06}hs.add(t.g);const c=document.createElement('canvas');c.width=c.height=px;shot(px,c);thumbs[k.id]=c.toDataURL();hs.remove(t.g);t.fm.dispose()}env.visible=true;{const t=makeToy(KINDS[0],true,{hat:1});t.g.add(env);env.position.set(0,HOLD.y,HOLD.z);env.scale.setScalar(HOLD.s);env.rotation.set(-.1,0,0);hs.add(t.g);hc.position.set(0,.86,4.1);hc.lookAt(0,.5,0);const c=document.createElement('canvas');c.width=c.height=px;shot(px,c);thumbs.hug=c.toDataURL();hs.remove(t.g);t.fm.dispose()}hc.position.set(0,.8,4.75);hc.lookAt(0,.46,0)}
 const tier=v=>v>=100000?3:v>=50000?2:v>=10000?1:0;
 async function reveal(t){
   const L=tier(t.value);if(shown){hs.remove(shown.g);shown.fm.dispose()}shown=makeToy(t.k,true,{hat:t.acc.hat,flower:t.acc.flower});shown.t0=tmr;shown.pop=0;shown.g.add(env);hs.add(shown.g);if(t.k.id==='rabbit')shown.sc=.86;
@@ -499,7 +497,7 @@ function step(dt){
 }
 function heroStep(){if(!shown||!$('win').classList.contains('open'))return;const a=tmr-shown.t0,sh=shown.shake||0,s=(shown.sc||1)*(1-Math.exp(-7*a)*Math.cos(a*13)),pop=shown.pop?tmr-shown.pop:-1,hop=pop>=0?Math.abs(Math.sin(pop*6))*.2*Math.exp(-pop*1.1):0;
   shown.g.scale.setScalar(Math.max(.01,s));shown.g.position.y=hop;shown.g.rotation.set(0,Math.sin(a*1.3)*.16,Math.sin(a*2.1)*.035+Math.sin(a*46)*.03*sh);
-env.position.set(0,.1,.6);env.scale.setScalar(.84*(pop>=0?1+.1*Math.exp(-pop*5):1));env.rotation.set(-.1,0,Math.sin(a*50)*.045*sh);shot($('hero').width,$('hero'))}
+env.position.set(0,HOLD.y,HOLD.z);env.scale.setScalar(HOLD.s*(pop>=0?1+.1*Math.exp(-pop*5):1));env.rotation.set(-.1,0,Math.sin(a*50)*.045*sh);shot($('hero').width,$('hero'))}
 function frame(now){requestAnimationFrame(frame);const raw=(now-prev)/1000;prev=now;const dt=clamp(raw,.001,1/30);step(dt);fxStep(dt);heroStep();R.render(scene,cam);
   if((hitT+=dt)>.25){hitT=0;hits()}
   // tự giảm chất lượng nếu máy yếu
