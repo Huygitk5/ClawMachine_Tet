@@ -401,11 +401,11 @@ async function reveal(t){
   S.round+=t.value;S.hist.unshift({k:t.k.id,v:t.value,t:Date.now()});S.hist.length=Math.min(S.hist.length,200);save();hud();hist();$('next').disabled=false;
 }
 function hideWin(){document.body.classList.remove('won');$('win').classList.remove('open')}
-function newRound(){hideWin();toast('');S.turns=CONFIG.turns;S.round=0;save();hud();fill(true);SFX.rain()}
+function newRound(){hideWin();toast('');S.turns=CONFIG.turns;S.round=0;S.hist=[];save();hud();hist();fill(true);SFX.rain()}
 $('next').onclick=()=>{audioOn();if(S.turns<=0)newRound();else hideWin()};
 $('scrim').onclick=()=>{if($('win').classList.contains('open')){if(!$('next').disabled)hideWin()}else document.body.classList.remove('his')};
 $('hisBtn').onclick=()=>document.body.classList.add('his');$('shut').onclick=()=>document.body.classList.remove('his');
-let sure=0;$('clr').onclick=()=>{if(!sure){$('clr').textContent='Bấm lần nữa để xoá';sure=setTimeout(()=>{sure=0;$('clr').textContent='Xoá hết'},2600);return}clearTimeout(sure);sure=0;$('clr').textContent='Xoá hết';S.hist=[];save();hist()};
+let sure=0;$('clr').onclick=()=>{if(!sure){$('clr').textContent='Bấm lần nữa để xoá';sure=setTimeout(()=>{sure=0;$('clr').textContent='Xoá hết'},2600);return}clearTimeout(sure);sure=0;$('clr').textContent='Xoá hết';S.hist=[];S.round=0;save();hist()};
 function hud(){document.querySelectorAll('.turns').forEach(e=>e.textContent=S.turns);$('pips').innerHTML=Array.from({length:CONFIG.turns},(_,i)=>`<i class="${i<S.turns?'':'used'}"></i>`).join('');
   $('hint').textContent=S.turns>0?'Kéo tay cầm · Vuốt để xoay máy':'Hết lượt! Bấm Ván mới để chơi tiếp';$('go').setAttribute('aria-label',S.turns>0?'Gắp thú':'Chơi ván mới');$('go2').textContent=S.turns>0?'Gắp!':'Ván mới';
   btn.userData.m.map=S.turns>0?btn.userData.a:btn.userData.b;const v=CONFIG.prizes.map(p=>p[0]);$('range').textContent=Math.min(...v).toLocaleString('vi-VN')+' – '+vnd(Math.max(...v))}

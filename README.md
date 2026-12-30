@@ -23,4 +23,4 @@ Mở `index.html` bằng Chrome hoặc Edge (nhấp đúp là được). Cần c
 ## Đưa lên mạng
 Trang tĩnh, không cần máy chủ riêng. Tải cả thư mục lên Netlify, Vercel hoặc GitHub Pages là chạy.
 
-Tải lại trang (F5) là chơi lại từ đầu: đủ lượt, túi lộc trống. Trang chỉ nhớ nút bật/tắt nhạc và âm thanh. Trò chơi chỉ để vui, không quy đổi tiền thật.
+Tải lại trang (F5) là chơi lại từ đầu: đủ lượt, túi lộc trống. Bấm Ván mới cũng làm trống túi lộc. Trang chỉ nhớ nút bật/tắt nhạc và âm thanh. Trò chơi chỉ để vui, không quy đổi tiền thật.
