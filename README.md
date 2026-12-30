@@ -11,7 +11,8 @@ Mở `index.html` bằng Chrome hoặc Edge (nhấp đúp là được). Cần c
 
 ## Chỉnh nhanh trong `js/config.js`
 - `turns`: số lượt mỗi ván
-- `winRate`: tỷ lệ gắp trúng mỗi lượt, `.75` là 75%
+- `winRate`: tỷ lệ gắp trúng khi đã đặt càng đúng chỗ, `.75` là 75%
+- `grabRadius`: tầm bắt của càng. Lệch khỏi đầu thú quá mức này là gắp hụt, số càng nhỏ càng khó.
 - `prizes`: từng cặp `[mệnh giá, tỷ lệ]`. Tỷ lệ hiện cộng lại bằng 100, nên mỗi số chính là phần trăm.
 - `wishes`: lời chúc theo mức. `small` dưới 10k, `mid` từ 10k, `big` từ 50k, `jackpot` từ 100k.
 

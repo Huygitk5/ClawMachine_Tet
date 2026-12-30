@@ -365,7 +365,10 @@ function hits(){turn.updateMatrixWorld(true);const jb=stick.parent,put=(el,o,w,h
 /* ---------- chuyển động ---------- */
 const tws=[];const tween=(d,f,e=t=>t*t*(3-2*t))=>new Promise(r=>tws.push({t:0,d,f,e,r})),wait=d=>tween(d,()=>{});
 const io={x:0,z:0,jx:0,jz:0,lx:0,lz:0,keys:new Set()};let busy=true,held=null,shown=null,tmr=0;
-function target(){let b=null,m=1e9;for(const t of toys){if(!t.free)continue;const y=Math.max(t.a.y,t.b.y),d=(t.b.x-claw.x)**2+(t.b.z-claw.z)**2-y*.3;if(d<m){m=d;b=t}}return b}
+// thú nằm trong tầm càng (tính theo mặt ngang, từ tâm càng tới đầu thú); không có con nào thì trả về null
+function target(){const r=CONFIG.grabRadius??.45;let b=null,m=1e9;for(const t of toys){if(!t.free)continue;const h=(t.b.x-claw.x)**2+(t.b.z-claw.z)**2;if(h>r*r)continue;const d=h-Math.max(t.a.y,t.b.y)*.3;if(d<m){m=d;b=t}}return b}
+// độ cao càng dừng khi hạ xuống chỗ không có thú: chạm sàn hoặc chạm con đứng sát bên
+function landY(){let y=slopeY(claw.z)+1.15;for(const t of toys)if(t.free)for(const p of[t.a,t.b])if(Math.hypot(p.x-claw.x,p.z-claw.z)<.95)y=Math.max(y,p.y+.57);return Math.min(y,HOME-.3)}
 const qUp=new T.Quaternion();
 function clawStep(dt){
   let mx=0,mz=0;if(!busy){const k=io.keys;mx=(k.has('ArrowRight')||k.has('KeyD')?1:0)-(k.has('ArrowLeft')||k.has('KeyA')?1:0)+io.jx;mz=(k.has('ArrowDown')||k.has('KeyS')?1:0)-(k.has('ArrowUp')||k.has('KeyW')?1:0)+io.jz;
@@ -380,19 +383,27 @@ function clawStep(dt){
   const sp=Math.hypot(claw.vx,claw.vz)+(claw.hum||0);if(A.mg){A.mg.gain.setTargetAtTime(clamp(sp*.05,0,.09),A.ctx.currentTime,.04);A.motor.frequency.setTargetAtTime(66+sp*14,A.ctx.currentTime,.05)}
   if(held){v3.set(0,-1.1,0).applyEuler(claw.g.rotation).add(claw.g.position);held.g.position.lerp(v3,held.fk);qUp.setFromEuler(new T.Euler(claw.g.rotation.x*1.6,Math.sin(tmr*1.4)*.12,claw.g.rotation.z*1.6));held.g.quaternion.slerp(qUp,held.fk)}
 }
+const missToast=msgs=>toast(S.turns>0?pick(msgs)+` Còn ${S.turns} lượt.`:S.round>0?`Hết lượt! Ván này bạn gắp được ${vnd(S.round)}.`:'Hết lượt rồi! Chơi ván mới gỡ lại nhé.');
 // gắp hụt: thú tuột khỏi càng, rơi lại vào đống
 async function slip(t){
   claw.hum=0;claw.sv.x+=rnd(-2.4,2.4);await wait(.22);tween(.16,k=>claw.open=.45*k);held=null;
   t.a.copy(t.g.position);t.b.set(0,DIST,0).applyQuaternion(t.g.quaternion).add(t.a);t.pa.copy(t.a);t.pb.copy(t.b);t.pb.x+=rnd(-.02,.02);t.free=true;claw.sv.x+=rnd(-2,2);SFX.drop();
-  await wait(.55);SFX.miss();toast(S.turns>0?pick(['Ôi, tuột mất rồi!','Hụt mất tiêu!','Suýt nữa thì được!'])+` Còn ${S.turns} lượt.`:S.round>0?`Hết lượt! Ván này bạn gắp được ${vnd(S.round)}.`:'Hết lượt rồi! Chơi ván mới gỡ lại nhé.');
+  await wait(.55);SFX.miss();missToast(['Ôi, tuột mất rồi!','Hụt mất tiêu!','Suýt nữa thì được!']);
+  await wait(.35);await goHome()}
+// đặt càng sai chỗ: hạ thẳng xuống, kẹp vào khoảng không rồi kéo lên
+async function whiff(){
+  const y0=claw.y,low=landY();claw.hum=1.4;await tween(.95,k=>claw.y=lerp(y0,low,k));claw.hum=0;await wait(.12);
+  await tween(.3,k=>claw.open=1-k);SFX.clank();await wait(.2);
+  claw.hum=1;await tween(.9,k=>claw.y=lerp(low,HOME,k));claw.hum=0;SFX.miss();missToast(['Trượt rồi, chưa trúng bạn nào!','Lệch mất rồi, căn lại nhé!']);
   await wait(.35);await goHome()}
 async function goHome(){const x2=claw.x,z2=claw.z,y2=claw.y,o2=claw.open;await tween(.7,k=>{claw.x=lerp(x2,0,k);claw.z=lerp(z2,.1,k);claw.y=lerp(y2,HOME,k);claw.open=lerp(o2,1,k)});claw.lx=claw.lz=undefined;claw.vx=claw.vz=0;busy=false;$('go').disabled=$('go2').disabled=false}
 let toT=0;function toast(m){clearTimeout(toT);const e=$('toast');if(m){e.textContent=m;e.style.left=VW.cx+'px';e.style.top=project(rig,0,2.75,0)[1]+'px';toT=setTimeout(()=>e.classList.remove('on'),S.turns>0?2600:5000)}e.classList.toggle('on',!!m)}
 async function grab(){
   if(busy)return;audioOn();if(S.turns<=0){newRound();return}
-  hideWin();const t=target();if(!t)return;const win=Math.random()<(CONFIG.winRate??.75),far=!win&&Math.random()<.45;toast('');
+  hideWin();const t=target(),win=Math.random()<(CONFIG.winRate??.75),far=!win&&Math.random()<.45;toast('');
   busy=true;S.turns--;save();hud();SFX.press();$('go').disabled=$('go2').disabled=true;
   tween(.28,k=>btnCap.position.z=-.12*Math.sin(k*Math.PI),k=>k);
+  if(!t){await whiff();return}
   const x0=claw.x,z0=claw.z;await tween(.4,k=>{claw.x=lerp(x0,t.b.x,k);claw.z=lerp(z0,t.b.z,k)});
   const top=t.b.y+.57,y0=claw.y;claw.hum=1.4;await tween(.95,k=>claw.y=lerp(y0,top,k));claw.hum=0;await wait(.12);
   await tween(.3,k=>claw.open=1-k);SFX.clank();t.free=false;t.fk=0;held=t;await tween(.25,k=>t.fk=k*.6);t.fk=1;
@@ -476,7 +487,8 @@ function step(dt){
     const sd=Math.abs(view.gy)>1;if(sd!==view.side){view.side=sd;document.body.classList.toggle('turned',sd)}}
   physics(dt/2);physics(dt/2);clawStep(dt);const tg=busy?null:target();
   for(const t of toys){if(t.free)pose(t);const g=t===tg?1:0;t.glow=lerp(t.glow,g,1-Math.exp(-10*dt));t.fm.emissive.setRGB(.3*t.glow,.17*t.glow,.05*t.glow)}
-  mark.visible=beam.visible=!!tg;if(tg){mark.position.lerp(v3.set(tg.b.x,tg.b.y+(tg.k.id==='rabbit'?.98:tg.acc.hat?.82:.62)+Math.sin(tmr*4)*.05,tg.b.z),.25);const bot=tg.b.y+.35,h=claw.y-.5-bot;beam.position.set(claw.g.position.x,bot+h/2,claw.g.position.z);beam.scale.set(1,Math.max(.1,h),1)}
+  if(tg){v3.set(tg.b.x,tg.b.y+(tg.k.id==='rabbit'?.98:tg.acc.hat?.82:.62)+Math.sin(tmr*4)*.05,tg.b.z);mark.position.lerp(v3,mark.visible?.25:1)}mark.visible=!!tg;beam.visible=!busy;
+  if(!busy){const bot=tg?tg.b.y+.35:slopeY(claw.z),h=claw.y-.5-bot;beam.position.set(claw.g.position.x,bot+h/2,claw.g.position.z);beam.scale.set(1,Math.max(.1,h),1)}
 
   stick.rotation.x=lerp(stick.rotation.x,io.lz*.42,.3);stick.rotation.y=lerp(stick.rotation.y,io.lx*.42,.3);
   {const u=btnCap.userData,p=busy?.12:.72+.28*Math.sin(tmr*3.6);u.m.emissiveIntensity=.04+.24*p;u.halo.opacity=p;u.neon.color.set('#ffd873').multiplyScalar(.45+.75*p)}
