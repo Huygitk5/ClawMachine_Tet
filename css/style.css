@@ -66,6 +66,7 @@ body.turned #turnbar{transform:translate(-50%,0);visibility:visible;transition:t
 #list img{width:50px;height:50px;display:block;border-radius:50%;background:#ffd9b8;padding:3px}
 #list span{font-weight:700;line-height:1.200}#list small{display:block;font-size:13.500px;font-weight:500;color:#8a4a2c}
 #list b{font-size:20px;font-weight:800;color:var(--red);white-space:nowrap}
+#list i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#e9cdb4;color:#8a4a2c;font:800 26px/1 "Baloo 2",sans-serif}#list i::before{content:"✕"}#list .lost b{color:#8a4a2c}
 #none{padding:12px 10px 15px;text-align:center;font-size:16px;line-height:1.350;text-wrap:balance}
 #bye{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:6px;margin-top:9px;padding-right:12px;border-radius:16px;background:linear-gradient(#ffdc9c,#ffcf85);overflow:hidden;text-align:center;font-size:16.500px;font-weight:600;line-height:1.250;flex:none;text-wrap:balance}
 #bye img{width:92px;height:80px;object-fit:cover;object-position:50% 12%;display:block}

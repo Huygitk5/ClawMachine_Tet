@@ -381,18 +381,22 @@ function clawStep(dt){
   const sp=Math.hypot(claw.vx,claw.vz)+(claw.hum||0);if(A.mg){A.mg.gain.setTargetAtTime(clamp(sp*.05,0,.09),A.ctx.currentTime,.04);A.motor.frequency.setTargetAtTime(66+sp*14,A.ctx.currentTime,.05)}
   if(held){v3.set(0,-1.1,0).applyEuler(claw.g.rotation).add(claw.g.position);held.g.position.lerp(v3,held.fk);qUp.setFromEuler(new T.Euler(claw.g.rotation.x*1.6,Math.sin(tmr*1.4)*.12,claw.g.rotation.z*1.6));held.g.quaternion.slerp(qUp,held.fk)}
 }
-const missToast=msgs=>toast(S.turns>0?pick(msgs)+` Còn ${S.turns} lượt.`:S.round>0?`Hết lượt! Ván này bạn gắp được ${vnd(S.round)}.`:'Hết lượt rồi! Chơi ván mới gỡ lại nhé.');
+// hụt hoặc rớt: trừ tiền trong ví (không trừ quá số đang có) rồi báo cho người chơi
+function missed(msgs){
+  const fine=Math.min(CONFIG.missPenalty??10000,S.round),cut=fine>0?` Trừ ${vnd(fine)}.`:'';
+  if(fine>0){S.round-=fine;S.hist.push({v:-fine,n:CONFIG.turns-S.turns});hist()}
+  SFX.miss();toast(S.turns>0?pick(msgs)+cut+` Còn ${S.turns} lượt.`:S.round>0?`Hết lượt!${cut} Ván này bạn còn ${vnd(S.round)}.`:`Hết lượt rồi!${cut} Chơi ván mới gỡ lại nhé.`)}
 // gắp hụt: thú tuột khỏi càng, rơi lại vào đống
 async function slip(t){
   claw.hum=0;claw.sv.x+=rnd(-2.4,2.4);await wait(.22);tween(.16,k=>claw.open=.45*k);held=null;
   t.a.copy(t.g.position);t.b.set(0,DIST,0).applyQuaternion(t.g.quaternion).add(t.a);t.pa.copy(t.a);t.pb.copy(t.b);t.pb.x+=rnd(-.02,.02);t.free=true;claw.sv.x+=rnd(-2,2);SFX.drop();
-  await wait(.55);SFX.miss();missToast(['Ôi, tuột mất rồi!','Hụt mất tiêu!','Suýt nữa thì được!']);
+  await wait(.55);missed(['Ôi, tuột mất rồi!','Hụt mất tiêu!','Suýt nữa thì được!']);
   await wait(.35);await goHome()}
 // đặt càng sai chỗ: hạ thẳng xuống, kẹp vào khoảng không rồi kéo lên
 async function whiff(){
   const y0=claw.y,low=landY();claw.hum=1.4;await tween(.95,k=>claw.y=lerp(y0,low,k));claw.hum=0;await wait(.12);
   await tween(.3,k=>claw.open=1-k);SFX.clank();await wait(.2);
-  claw.hum=1;await tween(.9,k=>claw.y=lerp(low,HOME,k));claw.hum=0;SFX.miss();missToast(['Trượt rồi, chưa trúng bạn nào!','Lệch mất rồi, căn lại nhé!']);
+  claw.hum=1;await tween(.9,k=>claw.y=lerp(low,HOME,k));claw.hum=0;missed(['Trượt rồi, chưa trúng bạn nào!','Lệch mất rồi, căn lại nhé!']);
   await wait(.35);await goHome()}
 async function goHome(){const x2=claw.x,z2=claw.z,y2=claw.y,o2=claw.open;await tween(.7,k=>{claw.x=lerp(x2,0,k);claw.z=lerp(z2,.1,k);claw.y=lerp(y2,HOME,k);claw.open=lerp(o2,1,k)});claw.lx=claw.lz=undefined;claw.vx=claw.vz=0;busy=false;$('go').disabled=$('go2').disabled=false}
 let toT=0;function toast(m){clearTimeout(toT);const e=$('toast');if(m){e.textContent=m;e.style.left=VW.cx+'px';e.style.top=project(rig,0,2.75,0)[1]+'px';toT=setTimeout(()=>e.classList.remove('on'),S.turns>0?2600:5000)}e.classList.toggle('on',!!m)}
@@ -451,8 +455,8 @@ $('helpBtn').onclick=()=>document.body.classList.add('help');
 function hud(){document.querySelectorAll('.turns').forEach(e=>e.textContent=S.turns);document.querySelector('.turns2').textContent=String(S.turns).padStart(2,'0');$('pips').innerHTML=Array.from({length:CONFIG.turns},(_,i)=>`<svg class="${i<S.turns?'':'used'}" aria-hidden="true"><use href="#bearhead"/></svg>`).join('');
   $('hint').textContent=S.turns>0?'Kéo tay cầm rồi nhấn Gắp ngay!':'Hết lượt! Bấm Ván mới để chơi tiếp';$('go').setAttribute('aria-label',S.turns>0?'Gắp thú':'Chơi ván mới');$('go2').textContent=S.turns>0?'Gắp ngay!':'Ván mới';
   btn.userData.m.map=S.turns>0?btn.userData.a:btn.userData.b;const v=CONFIG.prizes.map(p=>p[0]);$('range').textContent=vnd(Math.min(...v))+' – '+vnd(Math.max(...v))}
-function hist(){const n=S.hist.length;$('none').hidden=!!n;$('cnt').textContent=n?`Từ ${n} lần gắp thành công`:'Chưa gắp trúng lần nào';$('sum').textContent=vnd(S.hist.reduce((a,h)=>a+h.v,0));
-  $('list').replaceChildren(...S.hist.map(h=>{const k=KINDS.find(q=>q.id===h.k)||KINDS[0],li=document.createElement('li'),im=new Image(),s=document.createElement('span'),m=document.createElement('small'),b=document.createElement('b');im.src=thumbs[k.id]||'';im.alt='';s.textContent=k.name;m.textContent='Lượt gắp thứ '+h.n;s.append(m);b.textContent=vnd(h.v);li.append(im,s,b);return li}));$('list').scrollTop=1e5}
+function hist(){const n=S.hist.filter(h=>h.v>0).length;$('none').hidden=!!S.hist.length;$('cnt').textContent=n?`Từ ${n} lần gắp thành công`:'Chưa gắp trúng lần nào';$('sum').textContent=vnd(S.hist.reduce((a,h)=>a+h.v,0));
+  $('list').replaceChildren(...S.hist.map(h=>{const lost=h.v<0,k=KINDS.find(q=>q.id===h.k)||KINDS[0],li=document.createElement('li'),im=lost?document.createElement('i'):new Image(),s=document.createElement('span'),m=document.createElement('small'),b=document.createElement('b');if(lost)li.className='lost';else{im.src=thumbs[k.id]||'';im.alt=''}s.textContent=lost?'Gắp hụt':k.name;m.textContent='Lượt gắp thứ '+h.n;s.append(m);b.textContent=vnd(h.v);li.append(im,s,b);return li}));$('list').scrollTop=1e5}
 
 /* ---------- pháo giấy ---------- */
 const fx=$('fx').getContext('2d'),bits=[];

@@ -13,6 +13,7 @@ Mở `index.html` bằng Chrome hoặc Edge (nhấp đúp là được). Cần c
 - `turns`: số lượt mỗi ván
 - `winRate`: tỷ lệ gắp trúng khi đã đặt càng đúng chỗ, `.75` là 75%
 - `grabRadius`: tầm bắt của càng. Lệch khỏi đầu thú quá mức này là gắp hụt, số càng nhỏ càng khó.
+- `missPenalty`: tiền bị trừ mỗi lần gắp hụt hoặc làm rớt thú, mặc định 10.000đ. Ví không xuống dưới 0đ, đặt `0` để tắt.
 - `prizes`: từng cặp `[mệnh giá, tỷ lệ]`. Tỷ lệ hiện cộng lại bằng 100, nên mỗi số chính là phần trăm.
 - `wishes`: lời chúc theo mức. `small` dưới 10k, `mid` từ 10k, `big` từ 50k, `jackpot` từ 100k.
 
