@@ -357,7 +357,7 @@ async function goHome(){const x2=claw.x,z2=claw.z,y2=claw.y,o2=claw.open;await t
 let toT=0;function toast(m){clearTimeout(toT);const e=$('toast');if(m){e.textContent=m;e.style.left=VW.cx+'px';e.style.top=project(rig,0,2.75,0)[1]+'px';toT=setTimeout(()=>e.classList.remove('on'),S.turns>0?2600:5000)}e.classList.toggle('on',!!m)}
 async function grab(){
   if(busy)return;audioOn();if(S.turns<=0){newRound();return}
-  hideWin();const t=target();if(!t)return;const win=Math.random()<(CONFIG.winRate??.5),far=!win&&Math.random()<.45;toast('');
+  hideWin();const t=target();if(!t)return;const win=Math.random()<(CONFIG.winRate??.75),far=!win&&Math.random()<.45;toast('');
   busy=true;S.turns--;save();hud();SFX.press();$('go').disabled=$('go2').disabled=true;
   tween(.28,k=>btnCap.position.z=-.09*Math.sin(k*Math.PI),k=>k);
   const x0=claw.x,z0=claw.z;await tween(.4,k=>{claw.x=lerp(x0,t.b.x,k);claw.z=lerp(z0,t.b.z,k)});
