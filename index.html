@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Lucky Tết</title>
-<meta name="claude:search" content="Trò chơi máy gắp thú bông 3D nhận lì xì Tết. Người chơi điều khiển càng bằng tay cầm hoặc phím mũi tên, kéo chuột để xoay góc nhìn, bấm nút Gắp; mỗi lượt có thể trúng hoặc tuột mất, chú thú rớt ra mang một mệnh giá bí mật từ 5.000đ đến 200.000đ. Máy gắp đỏ vàng giữa phố đêm lồng đèn, hoa đào, hoa mai, có nhạc và lịch sử các lần gắp. 3D claw machine, UFO catcher, lucky money game.">
+<meta name="claude:search" content="Trò chơi máy gắp thú bông 3D nhận lì xì Tết. Người chơi điều khiển càng bằng tay cầm hoặc phím mũi tên, kéo chuột để xoay góc nhìn, bấm nút Gắp; mỗi lượt có thể trúng hoặc tuột mất, chú thú rớt ra mang một mệnh giá bí mật từ 5.000đ đến 200.000đ. Máy gắp đỏ kem giữa phố đêm lồng đèn, pháo hoa, hộp quà, hoa đào, hoa mai, có nhạc và ví lộc ghi lại các lần gắp. 3D claw machine, UFO catcher, lucky money game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lemonada:wght@600;700&display=swap">
@@ -11,19 +11,31 @@
 </head>
 <body>
 <canvas id="gl" aria-label="Máy gắp thú bông 3D"></canvas>
-<div id="boot"><svg viewBox="0 0 260 190" aria-hidden="true"><use href="#logo"/></svg><p id="bootMsg">Đang xếp thú bông vào máy…</p><i></i></div>
+<div id="boot"><svg viewBox="0 0 290 200" aria-hidden="true"><use href="#logo"/></svg><p id="bootMsg">Đang xếp thú bông vào máy…</p><i></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="logo" viewBox="0 0 260 190" overflow="visible">
- <g transform="rotate(10 206 128)"><rect x="176" y="90" width="62" height="84" rx="8" fill="#7c0a16"/><rect x="174" y="84" width="62" height="84" rx="8" fill="#e4252c"/><path d="M174 92a8 8 0 0 1 8-8h46a8 8 0 0 1 8 8l-31 27z" fill="#ff5a4a"/><circle cx="205" cy="119" r="12.500" fill="#ffc94d"/><path d="M205 111.500l7.500 7.500-7.500 7.500-7.500-7.500z" fill="#c8151f"/></g>
- <g font-family="Lemonada,'Baloo 2',cursive" font-weight="700" stroke-linejoin="round" text-anchor="middle" transform="rotate(-4 130 95)">
- <g fill="#7c0a16" stroke="#7c0a16" stroke-width="17"><text x="130" y="68" font-size="66">Lucky</text><text x="102" y="168" font-size="66">Tết</text></g>
- <text x="130" y="66" font-size="66" fill="#ffc94d">Lucky</text><text x="102" y="166" font-size="66" fill="#fff1d2">Tết</text></g>
+<symbol id="bearhead" viewBox="0 0 60 54"><g fill="#a9642f"><circle cx="12" cy="13" r="10"/><circle cx="48" cy="13" r="10"/><ellipse cx="30" cy="30" rx="26" ry="22.500"/></g><g fill="#f0c48d"><circle cx="12" cy="13" r="5.200"/><circle cx="48" cy="13" r="5.200"/><ellipse cx="30" cy="37.500" rx="11" ry="8.200"/></g><g fill="#ff8f7d" opacity=".75"><ellipse cx="13" cy="36" rx="4.500" ry="3"/><ellipse cx="47" cy="36" rx="4.500" ry="3"/></g><g fill="#2c1210"><circle cx="19.500" cy="28" r="3"/><circle cx="40.500" cy="28" r="3"/><ellipse cx="30" cy="33.500" rx="3.600" ry="2.500"/></g><path d="M25.500 38.500q2.200 3 4.500 0q2.300 3 4.500 0" fill="none" stroke="#2c1210" stroke-width="1.700" stroke-linecap="round"/><circle cx="18.700" cy="27" r="1" fill="#fff"/><circle cx="39.700" cy="27" r="1" fill="#fff"/></symbol>
+<symbol id="flo" viewBox="-12 -12 24 24"><g fill="#ffb3c9"><circle cy="-6" r="5"/><circle cx="5.700" cy="-1.850" r="5"/><circle cx="3.500" cy="4.850" r="5"/><circle cx="-3.500" cy="4.850" r="5"/><circle cx="-5.700" cy="-1.850" r="5"/></g><circle r="3.200" fill="#f4577f"/><circle r="1.500" fill="#ffd65a"/></symbol>
+<symbol id="logo" viewBox="0 0 290 200" overflow="visible">
+ <g transform="rotate(10 216 134)"><rect x="177" y="85" width="76" height="98" rx="14" fill="#7c0a16"/><rect x="186" y="92" width="58" height="82" rx="7" fill="#e4252c"/><path d="M186 99a7 7 0 0 1 7-7h44a7 7 0 0 1 7 7l-29 25z" fill="#ff5a4a"/><circle cx="215" cy="126" r="12" fill="#ffc94d"/><path d="M215 118.500l7.500 7.500-7.500 7.500-7.500-7.500z" fill="#c8151f"/></g>
+ <g fill="#7c0a16"><circle cx="205" cy="24" r="21"/><circle cx="265" cy="34" r="21"/><ellipse cx="232" cy="56" rx="47" ry="42"/></g><use href="#bearhead" x="192" y="10" width="84" height="76" transform="rotate(9 234 48)"/>
+ <g font-family="Lemonada,'Baloo 2',cursive" font-weight="700" stroke-linejoin="round" text-anchor="middle" transform="rotate(-5 110 95)">
+ <g fill="#7c0a16" stroke="#7c0a16" stroke-width="22"><text x="106" y="76" font-size="66">Lucky</text><text x="112" y="172" font-size="66">Tết</text></g>
+ <g fill="#d3202a" stroke="#d3202a" stroke-width="10"><text x="106" y="75" font-size="66">Lucky</text><text x="112" y="171" font-size="66">Tết</text></g>
+ <text x="106" y="73" font-size="66" fill="#ffd36b">Lucky</text><text x="112" y="169" font-size="66" fill="#fff1d2">Tết</text></g>
+ <use href="#flo" x="12" y="108" width="34" height="34"/><use href="#flo" x="262" y="78" width="28" height="28"/>
 </symbol>
-<symbol id="paw" viewBox="0 0 40 34"><path d="M20 15c7 0 13 6 13 12 0 5-5 7-13 7S7 32 7 27c0-6 6-12 13-12z"/><ellipse cx="6" cy="14" rx="4.6" ry="6"/><ellipse cx="15" cy="6.500" rx="4.600" ry="6.200"/><ellipse cx="25" cy="6.500" rx="4.600" ry="6.200"/><ellipse cx="34" cy="14" rx="4.600" ry="6"/></symbol>
+<symbol id="gift" viewBox="0 0 32 32"><path d="M4 14h24v13a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#c8151f"/><rect x="2" y="9" width="28" height="7" rx="2.500" fill="#e8343a"/><path d="M13 9h6v21h-6z" fill="#ffc94d"/><path d="M16 9C10 9 7 7 8.500 4.500S14 4 16 9c2-5 6-7 7.500-4.500S22 9 16 9z" fill="none" stroke="#f0a92c" stroke-width="2.600"/></symbol>
+<symbol id="pad" viewBox="0 0 36 28"><path d="M10 3h16c6 0 9 8 9.500 16 .2 6-6 8-9 3l-2-3h-13l-2 3c-3 5-9.200 3-9-3C1 11 4 3 10 3z" fill="#8d0b19"/><path d="M11 7.500v7M7.500 11h7" stroke="#ffe2b4" stroke-width="2.600" stroke-linecap="round"/><circle cx="24" cy="8.500" r="1.900" fill="#ffc94d"/><circle cx="28" cy="12" r="1.900" fill="#ffc94d"/></symbol>
+<symbol id="wallet" viewBox="0 0 36 32"><path d="M6 9l19-7a3 3 0 0 1 4 2l2 6z" fill="#e9b978"/><rect x="2" y="8" width="31" height="22" rx="5" fill="#ffe9c4"/><path d="M23 15h11v8H23a4 4 0 0 1 0-8z" fill="#e9b978"/><circle cx="25" cy="19" r="1.900" fill="#8d0b19"/></symbol>
+<symbol id="clock" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#8d0b19"/><path d="M14 7v7.500l5 2.500" fill="none" stroke="#ffe2b4" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-move" viewBox="0 0 28 28"><path d="M14 3v22M3 14h22M10.500 6.500L14 3l3.500 3.500M10.500 21.500L14 25l3.500-3.500M6.500 10.500L3 14l3.500 3.500M21.500 10.500L25 14l-3.500 3.500" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-turn" viewBox="0 0 28 28"><path d="M4 14c0-3 4.500-5.500 10-5.500S24 11 24 14s-4 5.200-9 5.500M17.500 16l-3.500 3.500 3.500 3.500M14 3v3" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-hand" viewBox="0 0 28 28"><path d="M10 16V6.500a2.200 2.200 0 0 1 4.400 0V13l6 1.300c2 .5 2.800 1.700 2.500 3.700l-.9 7H12l-5.300-6.300c-1.500-2 .8-4 2.500-2.700zM6 7a6.500 6.500 0 0 1 12.400 0" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 <header>
- <h1 aria-label="Lucky Tết"><svg viewBox="0 0 260 190" aria-hidden="true"><use href="#logo"/></svg></h1>
+ <h1 aria-label="Lucky Tết"><svg viewBox="0 0 290 200" aria-hidden="true"><use href="#logo"/></svg></h1>
  <nav>
+  <button id="helpBtn" aria-label="Hướng dẫn và thông tin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7.500 8.500a4.500 4.500 0 1 1 6.500 4c-1.500.8-2 1.600-2 3M12 20v.1"/></svg></button>
   <button id="musBtn" aria-pressed="true" aria-label="Nhạc Tết" title="Nhạc Tết"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.700"/><circle cx="17.500" cy="16" r="2.700"/><path class="off" d="M3 3l18 18"/></svg></button>
   <button id="sfxBtn" aria-pressed="true" aria-label="Hiệu ứng âm thanh" title="Hiệu ứng âm thanh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
   <button id="hisBtn" aria-label="Lịch sử gắp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.500V12l3 2M3.500 12a8.500 8.500 0 1 0 2.700-6.200L3.500 8.200M3.500 3.800v4.400h4.400"/></svg></button>
@@ -31,22 +43,22 @@
 </header>
 
 <section id="signs" aria-label="Thông tin lượt chơi">
- <div class="sign"><b>Còn lại</b><strong><span class="turns">5</span> lượt</strong><div id="pips"></div></div>
- <div class="sign"><b>Lộc trong máy</b><strong id="range">5.000 – 200.000đ</strong></div>
- <div class="sign" id="how"><p>Di chuyển càng: kéo tay cầm hoặc phím <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></p><p>Đổi góc nhìn: kéo chuột</p><p>Bấm <b style="display:inline;font-size:inherit;color:var(--red)">Gắp!</b> hoặc phím <kbd>Space</kbd></p></div>
+ <div class="sign" style="padding-top:11px"><div id="num"><svg aria-hidden="true"><use href="#bearhead"/></svg><strong class="turns2">05</strong>Lượt còn lại</div><div id="pips"></div></div>
+ <div class="sign"><h2><svg aria-hidden="true"><use href="#gift"/></svg>Kho báu trong máy</h2><strong id="range">5.000đ – 200.000đ</strong><p>Mỗi bạn thú giấu một bao lì xì!</p></div>
+ <div class="sign" id="how"><h2><svg aria-hidden="true"><use href="#pad"/></svg>Cách chơi</h2><ul><li><svg aria-hidden="true"><use href="#i-move"/></svg><span>Kéo tay cầm<span class="pc"> hoặc phím <span style="white-space:nowrap"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></span></span></span></li><li><svg aria-hidden="true"><use href="#i-hand"/></svg><span>Nhấn Gắp ngay!<span class="pc"> hoặc <kbd>Space</kbd></span></span></li><li><svg aria-hidden="true"><use href="#i-turn"/></svg><span><span class="pc">Kéo chuột</span><span class="mb">Vuốt màn hình</span> để xoay máy</span></li></ul></div>
 </section>
-<div id="mini"><span><b class="turns">5</b> lượt</span><span id="hint">Kéo tay cầm · Vuốt để xoay máy</span></div>
+<div id="mini"><span><b class="turns">5</b> lượt</span><span id="hint">Kéo tay cầm rồi nhấn Gắp ngay!</span></div>
 <div id="stick" class="hit" role="application" tabindex="0" aria-label="Tay cầm: kéo hoặc dùng phím mũi tên để di chuyển càng gắp"></div>
 <button id="go" class="hit" aria-label="Gắp thú"></button>
 <p id="toast" role="status"></p>
-<div id="turnbar"><button id="front">Về chính diện</button><button id="go2">Gắp!</button></div>
+<div id="turnbar"><button id="front">Về chính diện</button><button id="go2">Gắp ngay!</button></div>
 
 <div id="scrim"></div>
-<aside id="bag" class="side" aria-label="Lịch sử gắp">
- <header><h2 class="show">Túi lộc của bạn</h2><div class="sum"><span id="cnt">Chưa trúng lần nào</span><b id="sum">0đ</b></div><button id="shut" aria-label="Đóng lịch sử"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
- <div id="none"><img id="noneImg" alt=""><p>Lịch sử gắp sẽ hiện ở đây. Mỗi bạn thú giấu một bao lì xì bí mật đó!</p></div>
- <ul id="list"></ul>
- <footer><span>Chơi vui ngày Tết, không quy đổi thành tiền thật.</span><button id="clr" hidden>Xoá hết</button></footer>
+<aside id="bag" class="side" aria-label="Ví lộc và lịch sử gắp">
+ <header><svg aria-hidden="true"><use href="#wallet"/></svg><h2>Ví lộc của bạn</h2><button id="shut" aria-label="Đóng ví lộc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
+ <div id="tot">Tổng tiền nhận được<b id="sum">0đ</b><span id="cnt">Chưa gắp trúng lần nào</span></div>
+ <div id="pap"><h3><svg aria-hidden="true"><use href="#clock"/></svg>Lịch sử gắp</h3><p id="none">Gắp trúng bạn nào, lì xì của bạn ấy sẽ hiện ở đây.</p><ul id="list"></ul><div id="bye"><img id="byeImg" alt=""><p>Chúc bạn một năm mới phát tài!</p></div></div>
+ <small>Chơi vui ngày Tết, không quy đổi thành tiền thật.</small>
 </aside>
 <section id="win" class="side" role="dialog" aria-labelledby="rib" aria-live="polite">
  <div id="card"><h2 id="rib" class="show">Chúc mừng bạn!</h2><canvas id="hero" width="560" height="560" aria-hidden="true"></canvas>
