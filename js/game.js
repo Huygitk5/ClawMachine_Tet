@@ -485,11 +485,11 @@ function makeThumbs(){env.visible=false;hc.position.set(0,.78,4.5);hc.lookAt(0,.
 const tier=v=>v>=100000?3:v>=50000?2:v>=10000?1:0;
 async function reveal(t){
   const L=tier(t.value);if(shown){hs.remove(shown.g);shown.fm.dispose()}shown=makeToy(t.k,true,{hat:t.acc.hat,flower:t.acc.flower});shown.t0=tmr;shown.pop=0;shown.g.add(env);hs.add(shown.g);if(t.k.id==='rabbit')shown.sc=.86;
-  $('rib').textContent=['Lộc nhỏ duyên to!','Chúc mừng bạn!','Lộc về đầy tay!','Đại cát đại lợi!'][L];$('who').textContent=t.k.name+' tặng bạn';$('wish').textContent='Có một bao lì xì cho bạn nè!';$('card').classList.remove('opened');$('val').textContent='?';$('amt').classList.remove('pop');
+  $('rib').textContent='Gắp trúng rồi!';$('who').textContent=t.k.name+' tặng bạn';$('wish').textContent='Có một bao lì xì cho bạn nè!';$('card').classList.remove('opened');$('val').textContent='?';$('amt').classList.remove('pop');
   $('next').disabled=$('x').disabled=true;$('nextT').textContent=S.turns>0?'Gắp tiếp':'Chơi ván mới';
   document.body.classList.remove('his');document.body.classList.add('won');$('win').classList.add('open');
   await wait(.75);$('wish').textContent='Đang mở bao lì xì…';let last=-1;const vals=CONFIG.prizes.map(p=>p[0]);await tween(1.15,k=>{const n=Math.floor(k*17);if(n!==last){last=n;let q;do q=pick(vals);while(vals.length>1&&q===shown.q);shown.q=q;$('val').textContent=vnd(q);SFX.tick(k)}shown.shake=k},k=>1-(1-k)**1.8);shown.shake=0;shown.pop=tmr;$('card').classList.add('opened');
-  $('val').textContent=vnd(t.value);void $('amt').offsetWidth;$('amt').classList.add('pop');SFX.win(L);
+  $('val').textContent=vnd(t.value);$('rib').textContent=['Lộc nhỏ duyên to!','Chúc mừng bạn!','Lộc về đầy tay!','Đại cát đại lợi!'][L];void $('amt').offsetWidth;$('amt').classList.add('pop');SFX.win(L);
   const w=pick(CONFIG.wishes[['small','mid','big','jackpot'][L]]);$('wish').textContent=S.turns>0?w:`Hết lượt rồi! Ván này bạn gắp được ${vnd(S.round+t.value)}.`;
   const b=$('hero').getBoundingClientRect();burst(b.left+b.width/2,b.top+b.height*.6,[26,46,80,150][L],L);if(L>2){for(let i=1;i<5;i++)setTimeout(()=>burst(rnd(.12,.88)*VW.w,rnd(.12,.45)*VW.h,46,3),i*330)}
   S.round+=t.value;S.hist.push({k:t.k.id,v:t.value,n:CONFIG.turns-S.turns});save();hud();hist();$('next').disabled=$('x').disabled=false;
